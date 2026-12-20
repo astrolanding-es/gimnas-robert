@@ -1,3 +1,4 @@
+import { FeeSummary } from "@/components/fee-summary"
 import { GymData } from "@/components/gym-data"
 import { metadataFor } from "@/lib/page-metadata"
 import { Hero } from "@/components/hero"
@@ -93,6 +94,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
                 </Link>
               </Button>
             </div>
+            <FeeSummary locale={locale} />
           </div>
         </section>
 

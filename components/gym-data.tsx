@@ -1,8 +1,9 @@
+import { monthlyRange } from "@/lib/fees"
 import { ADDRESS, CONTACT } from "@/lib/constants"
 import { getTranslations, type Locale } from "@/lib/i18n"
 import { origin, pathFor } from "@/lib/public-paths"
 
-type GymPage = "home" | "schedule" | "contact"
+type GymPage = "home" | "schedule" | "contact" | "prices"
 
 // La empresa es la misma en ambos idiomas. Las horas de sala y de recepción
 // no son intercambiables, así que no declaramos un horario general.
@@ -23,6 +24,7 @@ export function GymData({ locale, page }: { locale: Locale; page: GymPage }) {
         address: { "@type": "PostalAddress", ...ADDRESS },
         telephone: CONTACT.PHONE_MAIN.replace(/\s/g, ""),
         email: CONTACT.EMAIL,
+        priceRange: monthlyRange(locale),
         hasMap: CONTACT.GOOGLE_MAPS_URL,
       },
       {

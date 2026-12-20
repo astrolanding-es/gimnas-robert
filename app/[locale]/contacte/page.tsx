@@ -1,3 +1,4 @@
+import { FeeSummary } from "@/components/fee-summary"
 import { GymData } from "@/components/gym-data"
 import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
@@ -103,6 +104,7 @@ export default function ContactPage({ params }: { params: Promise<{ locale: Loca
                 </div>
               </div>
             </div>
+            <FeeSummary locale={locale} />
           </div>
         </section>
 
