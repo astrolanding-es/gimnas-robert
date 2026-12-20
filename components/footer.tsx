@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Phone, Mail, MapPin, Instagram, Facebook } from "lucide-react"
+import { Phone, Mail, MapPin } from "lucide-react"
+import { pathFor } from "@/lib/public-paths"
 import { CONTACT } from "@/lib/constants"
 import type { Locale } from "@/lib/i18n"
 
@@ -24,8 +25,8 @@ export function Footer({ locale, translations }: FooterProps) {
             <div className="flex items-center gap-3 mb-4">
               <div className="relative w-8 h-8">
                 <Image
-                  src="/images/logo-gimnas-robert-gimnasio-oficial.png"
-                  alt="Gimnàs Robert Logo"
+                  src="/images/opt/logo-gimnas-robert.png"
+                  alt=""
                   fill
                   className="object-contain"
                 />
@@ -151,14 +152,9 @@ export function Footer({ locale, translations }: FooterProps) {
                 </a>
               </p>
             </div>
-            <div className="flex gap-4">
-              <a href="#" className="text-white/60 hover:text-primary transition-colors" aria-label="Instagram">
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-white/60 hover:text-primary transition-colors" aria-label="Facebook">
-                <Facebook className="h-5 w-5" />
-              </a>
-            </div>
+            <Link href={pathFor("sitemap", locale)} className="text-sm text-white/70 hover:text-white underline underline-offset-2">
+              {t.sitemap}
+            </Link>
           </div>
         </div>
       </div>

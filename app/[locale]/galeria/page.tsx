@@ -18,37 +18,37 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
     // Nuevas fotos profesionales (julio 2026)
     {
       id: 1,
-      src: "/images/hero-remo-polea-entrenamiento-espalda-gimnas-robert-parets.avif",
+      src: "/images/opt/hero-remo-polea-entrenamiento-espalda-gimnas-robert-parets.avif",
       alt: locale === "ca" ? "Entrenament d'esquena amb rem a politja a la sala de musculació" : "Entrenamiento de espalda con remo en polea en la sala de musculación",
       category: "musculacion"
     },
     {
       id: 2,
-      src: "/images/hero-dominadas-rack-exterior-gimnas-robert-parets.avif",
+      src: "/images/opt/hero-dominadas-rack-exterior-gimnas-robert-parets.avif",
       alt: locale === "ca" ? "Dominades al rack de la zona exterior d'entrenament" : "Dominadas en el rack de la zona exterior de entrenamiento",
       category: "exterior"
     },
     {
       id: 3,
-      src: "/images/gallery/sala-musculacion-maquinas-profesionales-gym-robert-parets.avif",
+      src: "/images/opt/sala-musculacion-maquinas-profesionales-gym-robert-parets.avif",
       alt: locale === "ca" ? "Sala de musculació amb màquines professionals" : "Sala de musculación con máquinas profesionales",
       category: "musculacion"
     },
     {
       id: 4,
-      src: "/images/gallery/sala-musculacion-pesas-discos-barras-gym-robert-parets.avif",
+      src: "/images/opt/sala-musculacion-pesas-discos-barras-gym-robert-parets.avif",
       alt: locale === "ca" ? "Sala de musculació amb peses, discos i barres" : "Sala de musculación con pesas, discos y barras",
       category: "musculacion"
     },
     {
       id: 5,
-      src: "/images/gallery/entrenamiento-hip-thrust-barra-discos-gym-robert-parets.avif",
+      src: "/images/opt/entrenamiento-hip-thrust-barra-discos-gym-robert-parets.avif",
       alt: locale === "ca" ? "Entrenament de hip thrust amb barra i discos" : "Entrenamiento de hip thrust con barra y discos",
       category: "musculacion"
     },
     {
       id: 6,
-      src: "/images/gallery/press-inclinado-maquina-sala-musculacion-gym-robert-parets.avif",
+      src: "/images/opt/press-inclinado-maquina-sala-musculacion-gym-robert-parets.avif",
       alt: locale === "ca" ? "Press inclinat a màquina a la sala de musculació" : "Press inclinado en máquina en la sala de musculación",
       category: "musculacion"
     },
@@ -60,13 +60,13 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
     },
     {
       id: 8,
-      src: "/images/gallery/fachada-edificio-gimnas-robert-parets-dia-soleado.avif",
+      src: "/images/opt/fachada-edificio-gimnas-robert-parets-dia-soleado.avif",
       alt: locale === "ca" ? "Façana del Gimnàs Robert a Parets del Vallès" : "Fachada del Gimnàs Robert en Parets del Vallès",
       category: "exterior"
     },
     {
       id: 9,
-      src: "/images/gallery/fachada-gimnas-robert-zona-exterior-calistenia-rack-getstrong.avif",
+      src: "/images/opt/fachada-gimnas-robert-zona-exterior-calistenia-rack-getstrong.avif",
       alt: locale === "ca" ? "Zona exterior de cal·listènia amb rack davant del gimnàs" : "Zona exterior de calistenia con rack frente al gimnasio",
       category: "exterior"
     },
@@ -86,55 +86,53 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
     },
     {
       id: 12,
-      src: "/images/gallery/zona-entrenamiento-funcional-pesas-libres-mancuernas-gimnas-robert.avif",
-      alt: locale === "ca" ? "Zona d'entrenament funcional amb peses lliures i manuelles" : "Zona de entrenamiento funcional con pesas libres y mancuernas",
+      src: "/images/opt/gimnas-robert-miralls-musculacio.avif",
+      alt: locale === "ca" ? "Màquines de musculació davant del mirall" : "Máquinas de musculación frente al espejo",
       category: "musculacion"
     },
     {
       id: 13,
-      src: "/images/gallery/grupo-usuarios-entrenando-sala-principal-gimnas-robert-ambiente-activo.avif",
-      alt: locale === "ca" ? "Grup d'usuaris entrenant a la sala principal" : "Grupo de usuarios entrenando en la sala principal",
-      category: "musculacion"
+      src: "/images/opt/gimnas-robert-podium-culturisme.avif",
+      alt: locale === "ca" ? "Lliurament de premis en una competició de culturisme" : "Entrega de premios en una competición de culturismo",
+      category: "historia"
     },
 
-    // Zona de Cardio
     {
       id: 14,
-      src: "/images/gallery/area-fitness-gimnas-robert-bicicletas-estaticas-cintas-correr-moderno.avif",
-      alt: locale === "ca" ? "Àrea de fitness amb bicicletes estàtiques i cintes de córrer" : "Área de fitness con bicicletas estáticas y cintas de correr",
-      category: "cardio"
+      src: "/images/opt/gimnas-robert-entrada-carrer.avif",
+      alt: locale === "ca" ? "Entrada del gimnàs a la cantonada del carrer de Sant Jordi" : "Entrada del gimnasio en la esquina de la calle Sant Jordi",
+      category: "exterior"
     },
     {
       id: 15,
-      src: "/images/gallery/zona-cardio-gimnas-robert-elipticas-bicicletas-televisores-aerobicos.avif",
-      alt: locale === "ca" ? "Zona de cardio amb el·líptiques i bicicletes" : "Zona de cardio con elípticas y bicicletas",
-      category: "cardio"
+      src: "/images/opt/gimnas-robert-barres-exterior.avif",
+      alt: locale === "ca" ? "Barres per fer dominades a la zona exterior" : "Barras de dominadas en la zona exterior",
+      category: "exterior"
     },
     {
       id: 16,
       src: "/images/gallery/sala-cardio-gimnas-robert-equipamiento-aerobico-fitness.avif",
-      alt: locale === "ca" ? "Màquines de cardio" : "Máquinas de cardio",
+      alt: locale === "ca" ? "Cintes de córrer i bicicletes a la sala de cardio" : "Cintas de correr y bicicletas en la sala de cardio",
       category: "cardio"
     },
 
-    // Boxeo y Artes Marciales
     {
       id: 17,
-      src: "/images/gallery/sala-boxeo-gimnas-robert-sacos-golpeo-tatami-kickboxing-artes-marciales.avif",
-      alt: locale === "ca" ? "Sala de boxa amb sacs de colpeig i tatami" : "Sala de boxeo con sacos de golpeo y tatami",
-      category: "boxeo"
+      src: "/images/opt/gimnas-robert-fila-maquines.avif",
+      alt: locale === "ca" ? "Filera de màquines de musculació a la sala principal" : "Fila de máquinas de musculación en la sala principal",
+      category: "musculacion"
     },
     {
       id: 18,
-      src: "/images/gallery/entrenadores-alumnos-boxeo-gimnas-robert-ambiente-deportivo-energia.avif",
-      alt: locale === "ca" ? "Entrenadors i alumnes de boxa" : "Entrenadores y alumnos de boxeo",
-      category: "boxeo"
+      src: "/images/opt/gimnas-robert-maquines-discs.avif",
+      alt: locale === "ca" ? "Màquines de força amb discos a la sala de musculació" : "Máquinas de fuerza con discos en la sala de musculación",
+      category: "musculacion"
     },
     {
       id: 19,
-      src: "/images/gallery/entrenamiento-boxeo-guantes-saco-gimnas-robert-tecnica-profesional.avif",
-      alt: locale === "ca" ? "Entrenament de boxa amb guants i sac" : "Entrenamiento de boxeo con guantes y saco",
-      category: "boxeo"
+      src: "/images/opt/gimnas-robert-politges.avif",
+      alt: locale === "ca" ? "Estacions de politges per a l’entrenament de força" : "Estaciones de poleas para el entrenamiento de fuerza",
+      category: "musculacion"
     },
     {
       id: 20,
@@ -155,12 +153,11 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
       category: "boxeo"
     },
 
-    // Exterior y Fachada
     {
       id: 23,
-      src: "/images/gallery/fachada-principal-gimnas-robert-cartel-identificativo-acceso-calle.avif",
-      alt: locale === "ca" ? "Façana principal del gimnàs amb cartell identificatiu" : "Fachada principal del gimnasio con cartel identificativo",
-      category: "exterior"
+      src: "/images/opt/gimnas-robert-futbol.avif",
+      alt: locale === "ca" ? "Fotografia d’època d’un jugador de futbol al camp" : "Fotografía de época de un jugador de fútbol en el campo",
+      category: "historia"
     },
 
     // Historia de Robert (Propietario)
@@ -239,7 +236,7 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
         {/* Hero Section */}
         <section className="relative py-20 bg-neutral text-white">
@@ -266,6 +263,7 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
               {categories.map((category) => (
                 <Button
                   key={category.id}
+                  aria-pressed={filter === category.id}
                   onClick={() => setFilter(category.id)}
                   variant={filter === category.id ? "default" : "outline"}
                   className={filter === category.id ? "bg-primary hover:bg-primary/90" : ""}
@@ -278,7 +276,7 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
             {/* Gallery Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredImages.map((image) => (
-                <div key={image.id} className="relative h-64 rounded-lg overflow-hidden shadow-lg group cursor-pointer">
+                <div key={image.id} className="relative h-64 rounded-lg overflow-hidden shadow-lg group">
                   <Image
                     src={image.src || "/placeholder.svg"}
                     alt={image.alt}
@@ -286,7 +284,7 @@ export default function GalleryPage({ params }: { params: Promise<{ locale: Loca
                     className="object-cover transition-transform duration-300 group-hover:scale-110"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-end">
+                  <div aria-hidden="true" className="absolute inset-0 bg-black/0 group-hover:bg-black/65 transition-colors duration-300 flex items-end">
                     <p className="text-white font-semibold p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       {image.alt}
                     </p>

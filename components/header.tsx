@@ -7,19 +7,18 @@ import { useState } from "react"
 import { usePathname } from "next/navigation"
 import { pageForSlug, pathFor } from "@/lib/public-paths"
 import { Button } from "@/components/ui/button"
-import type { Locale } from "@/lib/i18n"
+import type { Locale, getTranslations } from "@/lib/i18n"
 
 interface HeaderProps {
   locale: Locale
-  translations: any
+  nav: ReturnType<typeof getTranslations>["nav"]
 }
 
-export function Header({ locale, translations }: HeaderProps) {
+export function Header({ locale, nav }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const t = translations.nav
 
   const navigation = (["home", "about", "services", "prices", "schedule", "gallery", "contact"] as const)
-    .map((page) => ({ name: t[page], href: pathFor(page, locale) }))
+    .map((page) => ({ name: nav[page], href: pathFor(page, locale) }))
 
   const pathname = usePathname()
   const page = pageForSlug(pathname.split("/").slice(2).join("/")) ?? "home"
@@ -31,17 +30,17 @@ export function Header({ locale, translations }: HeaderProps) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-white/10">
-      <nav className="container mx-auto px-4 py-4" aria-label="Main navigation">
+      <nav className="container mx-auto px-4 py-4" aria-label={locale === "ca" ? "Navegació principal" : "Navegación principal"}>
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href={`/${locale}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <div className="relative w-10 h-10">
               <Image
-                src="/images/logo-gimnas-robert-gimnasio-oficial.png"
-                alt="Gimnàs Robert Logo"
+                src="/images/opt/logo-gimnas-robert.png"
+                alt=""
                 fill
                 className="object-contain"
-                priority
+                fetchPriority="low"
               />
             </div>
             <div className="text-xl font-bold text-white">
@@ -79,7 +78,7 @@ export function Header({ locale, translations }: HeaderProps) {
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="lg:hidden text-white p-2"
-            aria-label="Toggle menu"
+            aria-label={locale === "ca" ? "Menú de navegació" : "Menú de navegación"}
             aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

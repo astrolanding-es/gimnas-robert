@@ -1,3 +1,4 @@
+import { GymData } from "@/components/gym-data"
 import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -7,7 +8,7 @@ import { getTranslations, type Locale } from "@/lib/i18n"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { Phone, MapPin } from "lucide-react"
-import { CONTACT } from "@/lib/constants"
+import { CONTACT, SCHEDULE } from "@/lib/constants"
 import { use } from "react"
 
 export const generateMetadata = metadataFor("schedule")
@@ -15,11 +16,13 @@ export const generateMetadata = metadataFor("schedule")
 export default function SchedulePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)
   const t = getTranslations(locale)
+  const { weekdays, saturday } = SCHEDULE.sala
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
+        <GymData locale={locale} page="schedule" />
         {/* Hero Section */}
         <section className="relative py-20 bg-neutral text-white">
           <div className="container mx-auto px-4">
@@ -27,8 +30,8 @@ export default function SchedulePage({ params }: { params: Promise<{ locale: Loc
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6">{t.schedule.title}</h1>
               <p className="text-base md:text-lg lg:text-xl text-white/80 leading-relaxed">
                 {locale === "ca"
-                  ? "Consulta els nostres horaris i planifica el teu entrenament."
-                  : "Consulta nuestros horarios y planifica tu entrenamiento."}
+                  ? `La sala de musculació i cardio del Gimnàs Robert obre de dilluns a divendres de ${weekdays.open} a ${weekdays.close} h i els dissabtes de ${saturday.open} a ${saturday.close} h. Els diumenges està tancada.`
+                  : `La sala de musculación y cardio de Gimnàs Robert abre de lunes a viernes de ${weekdays.open} a ${weekdays.close} h y los sábados de ${saturday.open} a ${saturday.close} h. Los domingos está cerrada.`}
               </p>
             </div>
           </div>
@@ -38,7 +41,7 @@ export default function SchedulePage({ params }: { params: Promise<{ locale: Loc
         <section className="py-20 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto">
-              <ScheduleTable locale={locale} translations={t} />
+              <ScheduleTable locale={locale} schedule={t.schedule} />
 
               {/* Additional Info */}
               <div className="mt-12 bg-secondary p-8 rounded-lg">
@@ -82,7 +85,7 @@ export default function SchedulePage({ params }: { params: Promise<{ locale: Loc
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               {locale === "ca" ? "Tens alguna pregunta?" : "¿Tienes alguna pregunta?"}
             </h2>
-            <p className="text-xl mb-8 text-white/90 max-w-2xl mx-auto">
+            <p className="text-xl mb-8 text-white max-w-2xl mx-auto">
               {locale === "ca"
                 ? "Contacta amb nosaltres per més informació sobre horaris i disponibilitat."
                 : "Contáctanos para más información sobre horarios y disponibilidad."}

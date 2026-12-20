@@ -33,6 +33,9 @@ test("robots y sitemap son documentos de rastreo, no portadas HTML", async () =>
     assert.ok(html.includes(`<html lang="${locale}"`), pathname)
     assert.doesNotMatch(html, /<meta [^>]*content="[^"]*noindex/i)
     assert.ok(html.includes(`rel="canonical" href="${url}"`), pathname)
+    assert.doesNotMatch(html, /<a [^>]*href="#"/)
+    assert.ok(html.includes('href="/' + locale + '/mapa-web"'))
+    assert.ok(html.includes('href="https://www.astrolanding.es/proyectos/gimnas-robert"'))
     const alternates = [...entries[i].matchAll(/hreflang="(ca|es)" href="([^"]+)"/gi)]
     assert.equal(new Set(alternates.map((m) => m[1])).size, 2)
     for (const [, lang, alternate] of alternates) {
@@ -71,5 +74,66 @@ test("los dos archivos de verificación conservan su contenido exacto", async ()
     const response = await get("/" + file)
     assert.equal(response.status, 200)
     assert.equal(await response.text(), await readFile(new URL("../public/" + file, import.meta.url), "utf8"))
+  }
+})
+
+test("la entidad del gimnasio coincide con los datos públicos en ambos idiomas", async () => {
+  for (const path of ["/ca", "/es", "/ca/horaris", "/es/horarios", "/ca/contacte", "/es/contacto"]) {
+    const html = await (await get(path)).text()
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    assert.equal(blocks.length, 1, path)
+    const graph = JSON.parse(blocks[0][1])["@graph"]
+    const gym = graph.find((e) => e["@type"] === "ExerciseGym")
+    const page = graph.find((e) => e.url === origin + path)
+    assert.equal(gym["@id"], origin + "/#gimnas")
+    assert.equal(page.about["@id"], gym["@id"])
+    assert.equal(page.inLanguage, path.split("/")[1])
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0]
+    for (const field of ["streetAddress", "postalCode", "addressLocality", "addressRegion"]) {
+      assert.ok(footer.includes(gym.address[field]), field)
+    }
+    assert.ok(footer.includes(gym.email))
+    assert.ok(footer.replace(/\s/g, "").includes(gym.telephone))
+    assert.equal(gym.address.addressCountry, "ES")
+    for (const asset of [gym.image, gym.logo]) {
+      assert.equal(new URL(asset).origin, origin)
+      assert.match((await get(new URL(asset).pathname)).headers.get("content-type"), /^image\//)
+    }
+  }
+})
+
+test("días de clase y horas de sala y recepción se distinguen en cada idioma", async () => {
+  for (const path of ["/ca", "/es", "/ca/horaris", "/es/horarios"]) {
+    const html = (await (await get(path)).text()).match(/<main[\s\S]*?<\/main>/)[0]
+    const es = path.startsWith("/es")
+    assert.ok(html.includes(es ? "Lunes, martes y jueves" : "Dilluns, dimarts i dijous"))
+    assert.doesNotMatch(html, es ? /Dilluns|Dimarts|Dijous/ : /Lunes|Martes|Jueves/)
+    if (path.includes("/hora")) {
+      for (const time of ["5:00", "22:00", "6:30", "13:00", "9:00", "14:00", "17:00", "21:45"]) {
+        assert.ok(html.includes(time))
+      }
+      assert.ok(html.includes(es ? "La recepción" : "La recepció"))
+    }
+  }
+})
+
+test("peso de las imágenes de portada e iconos cuadrados del manifiesto", async () => {
+  const html = await (await get("/ca")).text()
+  const picture = html.match(/<picture>[\s\S]*?<\/picture>/)[0]
+  assert.match(picture, /fetchpriority="high"/i)
+  assert.doesNotMatch(picture, /loading="lazy"/)
+  const paths = [...picture.matchAll(/(?:srcset|src)="([^"]+)"/gi)].map(m => m[1])
+  assert.equal(new Set(paths).size, 2)
+  for (const path of paths) {
+    const image = await get(path)
+    assert.equal(image.headers.get("content-type"), "image/avif")
+    assert.ok((await image.arrayBuffer()).byteLength < 160 * 1024, path)
+  }
+  for (const icon of (await (await get("/manifest.json")).json()).icons) {
+    const bytes = Buffer.from(await (await get(icon.src)).arrayBuffer())
+    const width = bytes.readUInt32BE(16)
+    const height = bytes.readUInt32BE(20)
+    assert.equal(width, height)
+    assert.equal(icon.sizes, width + "x" + height)
   }
 })

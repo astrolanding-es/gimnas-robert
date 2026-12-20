@@ -20,7 +20,7 @@ export default function SitemapPage({ params }: { params: Promise<{ locale: Loca
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
         <section className="py-20 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">

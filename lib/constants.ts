@@ -1,5 +1,13 @@
+export const ADDRESS = {
+  streetAddress: "C/ Sant Jordi Nº 10",
+  postalCode: "08150",
+  addressLocality: "Parets del Vallès",
+  addressRegion: "Barcelona",
+  addressCountry: "ES",
+} as const
+
 export const CONTACT = {
-  ADDRESS: "C/ Sant Jordi Nº 10, 08150 Parets del Vallès, Barcelona",
+  ADDRESS: `${ADDRESS.streetAddress}, ${ADDRESS.postalCode} ${ADDRESS.addressLocality}, ${ADDRESS.addressRegion}`,
   PHONE_MAIN: "+34 935 624 934",
   PHONE_MOBILE: "+34 615 687 473",
   WHATSAPP_URL: "https://wa.me/34615687473",
@@ -14,11 +22,9 @@ export const SCHEDULE = {
     saturday: { open: "6:30", close: "13:00" },
   },
   juniors: {
-    days: ["Dilluns", "Dimarts", "Dijous"],
     time: { start: "17:30", end: "18:45" },
   },
   seniors: {
-    days: ["Dilluns", "Dimarts", "Dijous"],
     time: { start: "18:45", end: "20:00" },
   },
 } as const

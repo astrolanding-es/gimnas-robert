@@ -19,7 +19,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: Locale
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
         {/* Hero Section */}
         <section className="relative py-20 bg-neutral text-white">
@@ -56,7 +56,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: Locale
               </div>
               <div className="relative h-[400px] rounded-lg overflow-hidden shadow-2xl">
                 <Image
-                  src="/images/gallery/fachada-edificio-gimnas-robert-parets-dia-soleado.avif"
+                  src="/images/opt/fachada-edificio-gimnas-robert-parets-dia-soleado.avif"
                   alt={locale === "ca" ? "Façana del Gimnàs Robert a Parets del Vallès" : "Fachada del Gimnàs Robert en Parets del Vallès"}
                   fill
                   className="object-cover"
@@ -357,7 +357,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: Locale
                 ? "Vine a descobrir les nostres instal·lacions"
                 : "Ven a descubrir nuestras instalaciones"}
             </h2>
-            <p className="text-xl mb-8 text-white/90 max-w-2xl mx-auto">
+            <p className="text-xl mb-8 text-white max-w-2xl mx-auto">
               {locale === "ca"
                 ? "T'esperem per fer una visita guiada i conèixer tots els nostres serveis."
                 : "Te esperamos para hacer una visita guiada y conocer todos nuestros servicios."}

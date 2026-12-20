@@ -17,7 +17,7 @@ export default function ServicesPage({ params }: { params: Promise<{ locale: Loc
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
         {/* Hero Section */}
         <section className="relative py-20 bg-neutral text-white">
@@ -131,7 +131,7 @@ export default function ServicesPage({ params }: { params: Promise<{ locale: Loc
         <section className="py-20 bg-primary text-white">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">{locale === "ca" ? "Comença avui mateix" : "Empieza hoy mismo"}</h2>
-            <p className="text-base md:text-xl mb-8 text-white/90 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl mb-8 text-white max-w-2xl mx-auto">
               {locale === "ca"
                 ? "Contacta amb nosaltres per més informació sobre els nostres serveis i tarifes."
                 : "Contáctanos para más información sobre nuestros servicios y tarifas."}
