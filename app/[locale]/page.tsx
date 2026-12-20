@@ -1,3 +1,4 @@
+import { GymData } from "@/components/gym-data"
 import { metadataFor } from "@/lib/page-metadata"
 import { Hero } from "@/components/hero"
 import { Header } from "@/components/header"
@@ -20,8 +21,9 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
+        <GymData locale={locale} page="home" />
         <Hero locale={locale} translations={t} />
 
         {/* About Section */}
@@ -42,9 +44,10 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
               </div>
               <div className="relative h-[400px] lg:h-[500px] rounded-lg overflow-hidden shadow-2xl">
                 <Image
-                  src="/images/gallery/sala-musculacion-pesas-discos-barras-gym-robert-parets.avif"
+                  src="/images/opt/sala-musculacion-pesas-discos-barras-gym-robert-parets.avif"
                   alt={locale === "ca" ? "Sala de musculació del Gimnàs Robert amb peses, discos i barres" : "Sala de musculación del Gimnàs Robert con pesas, discos y barras"}
                   fill
+                  fetchPriority="low"
                   className="object-cover"
                 />
               </div>
@@ -125,7 +128,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
                 <Clock className="h-8 w-8 text-primary mb-4" />
                 <h3 className="text-xl font-bold mb-3">{t.schedule.juniors_title}</h3>
                 <div className="space-y-2 text-white/80">
-                  <p className="text-sm">{SCHEDULE.juniors.days.join(", ")}</p>
+                  <p className="text-sm">{t.schedule.class_days}</p>
                   <p className="font-semibold text-white">
                     {SCHEDULE.juniors.time.start} - {SCHEDULE.juniors.time.end}
                   </p>
@@ -136,7 +139,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
                 <Clock className="h-8 w-8 text-primary mb-4" />
                 <h3 className="text-xl font-bold mb-3">{t.schedule.seniors_title}</h3>
                 <div className="space-y-2 text-white/80">
-                  <p className="text-sm">{SCHEDULE.seniors.days.join(", ")}</p>
+                  <p className="text-sm">{t.schedule.class_days}</p>
                   <p className="font-semibold text-white">
                     {SCHEDULE.seniors.time.start} - {SCHEDULE.seniors.time.end}
                   </p>
@@ -158,7 +161,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
         <section className="py-20 bg-primary text-white">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">{locale === "ca" ? "Vine a conèixer-nos" : "Ven a conocernos"}</h2>
-            <p className="text-base md:text-xl mb-8 text-white/90 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl mb-8 text-white max-w-2xl mx-auto">
               {locale === "ca"
                 ? "Estem a Parets del Vallès. Contacta amb nosaltres per més informació o vine a fer una visita."
                 : "Estamos en Parets del Vallès. Contáctanos para más información o ven a hacer una visita."}

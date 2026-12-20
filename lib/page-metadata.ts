@@ -70,7 +70,8 @@ export function metadataFor(page: PageKey) {
         description,
         locale: locale === "ca" ? "ca_ES" : "es_ES",
         alternateLocale: locale === "ca" ? "es_ES" : "ca_ES",
-        images: [{ url: "/images/logo-gimnas-robert-gimnasio-oficial.png", alt: "Gimnàs Robert" }],
+        siteName: "Gimnàs Robert",
+        images: [{ url: "/images/opt/logo-quadrat.png", width: 512, height: 512, alt: "Gimnàs Robert" }],
       },
     }
   }

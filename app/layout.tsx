@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     alternateLocale: "es_ES",
     images: [
       {
-        url: '/images/logo-gimnas-robert-gimnasio-oficial.png',
-        width: 1200,
-        height: 630,
+        url: '/images/opt/logo-quadrat.png',
+        width: 512,
+        height: 512,
         alt: 'Gimnàs Robert - Centre Esportiu',
       },
     ],

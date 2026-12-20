@@ -1,3 +1,4 @@
+import { GymData } from "@/components/gym-data"
 import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -16,8 +17,9 @@ export default function ContactPage({ params }: { params: Promise<{ locale: Loca
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
+        <GymData locale={locale} page="contact" />
         {/* Hero Section */}
         <section className="relative py-20 bg-neutral text-white">
           <div className="container mx-auto px-4">
@@ -92,7 +94,7 @@ export default function ContactPage({ params }: { params: Promise<{ locale: Loca
                         ? "Contacta'ns directament per WhatsApp per a consultes ràpides."
                         : "Contáctanos directamente por WhatsApp para consultas rápidas."}
                     </p>
-                    <Button asChild className="bg-[#25D366] hover:bg-[#20BA5A] w-full">
+                    <Button asChild className="bg-[#25D366] hover:bg-[#20BA5A] text-neutral w-full">
                       <a href={CONTACT.WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                         {locale === "ca" ? "Obrir WhatsApp" : "Abrir WhatsApp"}
                       </a>

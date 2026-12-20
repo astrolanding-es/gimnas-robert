@@ -158,7 +158,7 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
 
   return (
     <>
-      <Header locale={locale} translations={t} />
+      <Header locale={locale} nav={t.nav} />
       <main>
         {/* Hero Section */}
         <section className="relative py-20 bg-neutral text-white">

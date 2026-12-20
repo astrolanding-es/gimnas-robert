@@ -18,11 +18,11 @@ export function Hero({ locale, translations }: HeroProps) {
         <picture>
           <source
             media="(max-width: 767px)"
-            srcSet="/images/hero-dominadas-rack-exterior-gimnas-robert-parets.avif"
+            srcSet="/images/opt/hero-dominadas-rack-exterior-gimnas-robert-parets.avif"
           />
           <img
-            src="/images/hero-remo-polea-entrenamiento-espalda-gimnas-robert-parets.avif"
-            alt="Entrenament al Gimnàs Robert de Parets del Vallès"
+            src="/images/opt/hero-remo-polea-entrenamiento-espalda-gimnas-robert-parets.avif"
+            alt={locale === "ca" ? "Entrenament al Gimnàs Robert de Parets del Vallès" : "Entrenamiento en Gimnàs Robert de Parets del Vallès"}
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -33,13 +33,13 @@ export function Hero({ locale, translations }: HeroProps) {
       {/* Content */}
       <div className="container mx-auto px-4 z-10 pt-20">
         <div className="max-w-3xl md:ml-auto">
-          <div className="animate-fade-in-up">
+          <div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight">{t.title}</h1>
             <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/90 mb-4 font-semibold">{t.subtitle}</p>
-            <p className="text-base md:text-lg lg:text-xl text-white/70 mb-8 leading-relaxed">{t.description}</p>
+            <p className="text-base md:text-lg lg:text-xl text-white mb-8 leading-relaxed">{t.description}</p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          <div className="flex flex-col sm:flex-row gap-4">
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white text-lg px-8 py-6 h-auto">
               <Link href={`/${locale}/${locale === "ca" ? "contacte" : "contacto"}`}>
                 {t.cta_primary}
