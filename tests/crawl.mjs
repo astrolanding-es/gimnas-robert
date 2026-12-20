@@ -36,6 +36,12 @@ test("robots y sitemap son documentos de rastreo, no portadas HTML", async () =>
     assert.doesNotMatch(html, /<a [^>]*href="#"/)
     assert.ok(html.includes('href="/' + locale + '/mapa-web"'))
     assert.ok(html.includes('href="https://www.astrolanding.es/proyectos/gimnas-robert"'))
+    const logos = [...html.matchAll(/<img [^>]+logo-gimnas-robert.png[^>]*>/g)]
+    assert.equal(logos.length, 2)
+    for (const [img] of logos) {
+      assert.match(img, /alt="[^"]+"/)
+      assert.match(img, /aria-hidden="true"/)
+    }
     const alternates = [...entries[i].matchAll(/hreflang="(ca|es)" href="([^"]+)"/gi)]
     assert.equal(new Set(alternates.map((m) => m[1])).size, 2)
     for (const [, lang, alternate] of alternates) {
@@ -78,7 +84,7 @@ test("los dos archivos de verificación conservan su contenido exacto", async ()
 })
 
 test("la entidad del gimnasio coincide con los datos públicos en ambos idiomas", async () => {
-  for (const path of ["/ca", "/es", "/ca/horaris", "/es/horarios", "/ca/contacte", "/es/contacto"]) {
+  for (const path of ["/ca", "/es", "/ca/horaris", "/es/horarios", "/ca/contacte", "/es/contacto", "/ca/preus", "/es/precios"]) {
     const html = await (await get(path)).text()
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     assert.equal(blocks.length, 1, path)
@@ -95,6 +101,12 @@ test("la entidad del gimnasio coincide con los datos públicos en ambos idiomas"
     assert.ok(footer.includes(gym.email))
     assert.ok(footer.replace(/\s/g, "").includes(gym.telephone))
     assert.equal(gym.address.addressCountry, "ES")
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, "")
+    assert.ok(visible.includes(gym.priceRange))
+    assert.ok(gym.priceRange.includes("39–55 €/mes"))
+    if (path.endsWith("precios") || path.endsWith("preus")) {
+      for (const price of ["39€", "45€", "46€", "55€", "60€", "80€"]) assert.ok(visible.includes(price))
+    }
     for (const asset of [gym.image, gym.logo]) {
       assert.equal(new URL(asset).origin, origin)
       assert.match((await get(new URL(asset).pathname)).headers.get("content-type"), /^image\//)

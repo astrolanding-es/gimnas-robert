@@ -26,7 +26,8 @@ export function Footer({ locale, translations }: FooterProps) {
               <div className="relative w-8 h-8">
                 <Image
                   src="/images/opt/logo-gimnas-robert.png"
-                  alt=""
+                  alt={locale === "ca" ? "Logotip del Gimnàs Robert" : "Logotipo de Gimnàs Robert"}
+                  aria-hidden="true"
                   fill
                   className="object-contain"
                 />

@@ -37,7 +37,8 @@ export function Header({ locale, nav }: HeaderProps) {
             <div className="relative w-10 h-10">
               <Image
                 src="/images/opt/logo-gimnas-robert.png"
-                alt=""
+                alt={locale === "ca" ? "Logotip del Gimnàs Robert" : "Logotipo de Gimnàs Robert"}
+                aria-hidden="true"
                 fill
                 className="object-contain"
                 fetchPriority="low"

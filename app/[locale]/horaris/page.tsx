@@ -1,3 +1,4 @@
+import { FeeSummary } from "@/components/fee-summary"
 import { GymData } from "@/components/gym-data"
 import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
@@ -76,6 +77,7 @@ export default function SchedulePage({ params }: { params: Promise<{ locale: Loc
                 </ul>
               </div>
             </div>
+            <FeeSummary locale={locale} />
           </div>
         </section>
 

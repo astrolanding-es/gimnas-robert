@@ -1,3 +1,5 @@
+import { GymData } from "@/components/gym-data"
+import { monthlyFees, monthlyRange } from "@/lib/fees"
 import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -18,7 +20,7 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
   // Precios para CHICOS (2025-2026-2027)
   const pricesChicos = {
     primerMes: { price: "60€", description: locale === "ca" ? "matrícula + mes inclòs" : "matrícula + mes incluido" },
-    mensual: { price: "45€", description: locale === "ca" ? "per mes" : "por mes" },
+    mensual: { price: `${monthlyFees.salaChicos}€`, description: locale === "ca" ? "per mes" : "por mes" },
     trimestral: { price: "126€", pricePerMonth: "42€", description: locale === "ca" ? "per mes" : "por mes" },
     semestral: { price: "228€", pricePerMonth: "38€", description: locale === "ca" ? "per mes" : "por mes" },
     nouMesos: { price: "297€", pricePerMonth: "33€", description: locale === "ca" ? "per mes" : "por mes" },
@@ -28,7 +30,7 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
   // Precios para CHICAS (2025-2026-2027)  
   const pricesChicas = {
     primerMes: { price: "55€", description: locale === "ca" ? "matrícula + mes inclòs" : "matrícula + mes incluido" },
-    mensual: { price: "39€", description: locale === "ca" ? "per mes" : "por mes" },
+    mensual: { price: `${monthlyFees.salaChicas}€`, description: locale === "ca" ? "per mes" : "por mes" },
     trimestral: { price: "110€", pricePerMonth: "36,6€", description: locale === "ca" ? "per mes" : "por mes" },
     semestral: { price: "175€", pricePerMonth: "29€", description: locale === "ca" ? "per mes" : "por mes" },
     nouMesos: { price: "243€", pricePerMonth: "27€", description: locale === "ca" ? "per mes" : "por mes" },
@@ -38,8 +40,8 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
   // Precios KICK BOXING - BOXA (quota 2026-2027)
   const pricesKickBoxa = {
     primerMes: "60€",
-    mensual: "46€",
-    kickBoxaMusculacio: "55€",
+    mensual: `${monthlyFees.kickBoxing}€`,
+    kickBoxaMusculacio: `${monthlyFees.kickBoxingAndGym}€`,
     llicenciaAnual: "80€"
   }
 
@@ -160,16 +162,22 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
     <>
       <Header locale={locale} nav={t.nav} />
       <main>
+        <GymData locale={locale} page="prices" />
         {/* Hero Section */}
         <section className="relative py-20 bg-neutral text-white">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6">{t.prices.title}</h1>
-              <p className="text-base md:text-lg lg:text-xl text-white/80 leading-relaxed">{t.prices.subtitle}</p>
+              <p className="text-base md:text-lg lg:text-xl text-white/80 leading-relaxed">
+                {monthlyRange(locale)}.{" "}
+                {locale === "ca"
+                  ? "El primer mes inclou la matrícula. La llicència anual de boxa i kickboxing és obligatòria i es paga a part."
+                  : "El primer mes incluye la matrícula. La licencia anual de boxeo y kickboxing es obligatoria y se paga aparte."}
+              </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <div className="inline-flex items-center gap-2 bg-primary/20 px-4 py-2 rounded-full">
-                  <Users className="h-5 w-5 text-primary" />
-                  <span className="text-primary font-semibold">
+                <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full">
+                  <Users className="h-5 w-5 text-white" />
+                  <span className="text-white font-semibold">
                     {locale === "ca" ? "Tarifes diferenciades per gènere" : "Tarifas diferenciadas por género"}
                   </span>
                 </div>
@@ -201,7 +209,7 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
                     {locale === "ca" ? "Vàlides per 2025-2026-2027" : "Válidas para 2025-2026-2027"}
                   </p>
                   <p className="text-red-600 text-xs mt-1">
-                    FITNESS, MUSCULACIÓ, CARDIO
+                    {locale === "ca" ? "FITNESS, MUSCULACIÓ, CARDIO" : "FITNESS, MUSCULACIÓN, CARDIO"}
                   </p>
                 </div>
                 <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
@@ -215,7 +223,7 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
                     {locale === "ca" ? "Vàlides per 2025-2026-2027" : "Válidas para 2025-2026-2027"}
                   </p>
                   <p className="text-red-600 text-xs mt-1">
-                    FITNESS, MUSCULACIÓ, CARDIO
+                    {locale === "ca" ? "FITNESS, MUSCULACIÓ, CARDIO" : "FITNESS, MUSCULACIÓN, CARDIO"}
                   </p>
                 </div>
               </div>
@@ -435,9 +443,9 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
         <section id="kick-boxing" className="py-20 bg-neutral text-white scroll-mt-20">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-primary/20 px-4 py-1.5 rounded-full mb-4">
-                <Swords className="h-4 w-4 text-primary" />
-                <span className="text-primary text-sm font-semibold">
+              <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full mb-4">
+                <Swords className="h-4 w-4 text-white" />
+                <span className="text-white text-sm font-semibold">
                   {locale === "ca" ? "Quota 2026-2027" : "Cuota 2026-2027"}
                 </span>
               </div>
@@ -514,7 +522,7 @@ export default function PricesPage({ params }: { params: Promise<{ locale: Local
                 </p>
               </div>
               <div className="sm:text-right">
-                <div className="text-3xl font-bold text-primary">{pricesKickBoxa.llicenciaAnual}</div>
+                <div className="text-3xl font-bold text-white">{pricesKickBoxa.llicenciaAnual}</div>
                 <div className="text-xs text-white/60">{locale === "ca" ? "per any" : "por año"}</div>
               </div>
             </div>
