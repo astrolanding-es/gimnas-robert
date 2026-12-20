@@ -1,3 +1,4 @@
+import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -7,6 +8,8 @@ import { Dumbbell, Users, Target, Building2, Heart, Zap, Shield, Trophy } from "
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { use } from "react"
+
+export const generateMetadata = metadataFor("services")
 
 export default function ServicesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)

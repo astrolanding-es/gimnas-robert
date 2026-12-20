@@ -1,7 +1,10 @@
+import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { getTranslations, type Locale } from "@/lib/i18n"
 import { use } from "react"
+
+export const generateMetadata = metadataFor("privacy")
 
 export default function PrivacyPolicyPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)

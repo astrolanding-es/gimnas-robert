@@ -1,3 +1,4 @@
+import { metadataFor } from "@/lib/page-metadata"
 import { Hero } from "@/components/hero"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -10,6 +11,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { CONTACT, SCHEDULE } from "@/lib/constants"
 import { use } from "react"
+
+export const generateMetadata = metadataFor("home")
 
 export default function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)

@@ -4,6 +4,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { Menu, X, Globe } from "lucide-react"
 import { useState } from "react"
+import { usePathname } from "next/navigation"
+import { pageForSlug, pathFor } from "@/lib/public-paths"
 import { Button } from "@/components/ui/button"
 import type { Locale } from "@/lib/i18n"
 
@@ -16,20 +18,15 @@ export function Header({ locale, translations }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const t = translations.nav
 
-  const navigation = [
-    { name: t.home, href: `/${locale}` },
-    { name: t.about, href: `/${locale}/${locale === "ca" ? "el-gimnas" : "el-gimnasio"}` },
-    { name: t.services, href: `/${locale}/${locale === "ca" ? "serveis" : "servicios"}` },
-    { name: t.prices, href: `/${locale}/${locale === "ca" ? "preus" : "precios"}` },
-    { name: t.schedule, href: `/${locale}/${locale === "ca" ? "horaris" : "horarios"}` },
-    { name: t.gallery, href: `/${locale}/${locale === "ca" ? "galeria" : "galeria"}` },
-    { name: t.contact, href: `/${locale}/${locale === "ca" ? "contacte" : "contacto"}` },
-  ]
+  const navigation = (["home", "about", "services", "prices", "schedule", "gallery", "contact"] as const)
+    .map((page) => ({ name: t[page], href: pathFor(page, locale) }))
 
-  const toggleLanguage = () => {
-    const newLocale = locale === "ca" ? "es" : "ca"
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000`
-    window.location.href = `/${newLocale}`
+  const pathname = usePathname()
+  const page = pageForSlug(pathname.split("/").slice(2).join("/")) ?? "home"
+  const newLocale = locale === "ca" ? "es" : "ca"
+  const languageHref = pathFor(page, newLocale)
+  const rememberLanguage = () => {
+    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`
   }
 
   return (
@@ -64,15 +61,17 @@ export function Header({ locale, translations }: HeaderProps) {
               </Link>
             ))}
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleLanguage}
-              aria-label={`Switch to ${locale === "ca" ? "Spanish" : "Catalan"}`}
-              className="text-white/80 hover:text-primary"
-            >
-              <Globe className="h-5 w-5" />
-              <span className="ml-1 text-xs">{locale.toUpperCase()}</span>
+            <Button asChild variant="ghost" size="icon" className="text-white/80 hover:text-primary">
+              <a
+                href={languageHref}
+                hrefLang={newLocale}
+                lang={newLocale}
+                onClick={rememberLanguage}
+                aria-label={newLocale === "es" ? "Ver en español" : "Veure en català"}
+              >
+                <Globe className="h-5 w-5" />
+                <span className="ml-1 text-xs">{newLocale.toUpperCase()}</span>
+              </a>
             </Button>
           </div>
 
@@ -101,13 +100,11 @@ export function Header({ locale, translations }: HeaderProps) {
                   {item.name}
                 </Link>
               ))}
-              <Button
-                variant="ghost"
-                onClick={toggleLanguage}
-                className="justify-start text-white/80 hover:text-primary"
-              >
-                <Globe className="h-5 w-5 mr-2" />
-                {locale === "ca" ? "Español" : "Català"}
+              <Button asChild variant="ghost" className="justify-start text-white/80 hover:text-primary">
+                <a href={languageHref} hrefLang={newLocale} lang={newLocale} onClick={rememberLanguage}>
+                  <Globe className="h-5 w-5 mr-2" />
+                  {newLocale === "es" ? "Español" : "Català"}
+                </a>
               </Button>
             </div>
           </div>
