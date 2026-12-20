@@ -1,31 +1,22 @@
+import { pathFor } from "@/lib/public-paths"
+import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { getTranslations, type Locale } from "@/lib/i18n"
 import Link from "next/link"
 import { use } from "react"
 
+export const generateMetadata = metadataFor("sitemap")
+
 export default function SitemapPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)
   const t = getTranslations(locale)
 
-  const pages = [
-    { name: t.nav.home, href: `/${locale}` },
-    { name: t.nav.about, href: `/${locale}/${locale === "ca" ? "el-gimnas" : "el-gimnasio"}` },
-    { name: t.nav.services, href: `/${locale}/${locale === "ca" ? "serveis" : "servicios"}` },
-    { name: t.nav.schedule, href: `/${locale}/${locale === "ca" ? "horaris" : "horarios"}` },
-    { name: t.nav.gallery, href: `/${locale}/${locale === "ca" ? "galeria" : "galeria"}` },
-    { name: t.nav.contact, href: `/${locale}/${locale === "ca" ? "contacte" : "contacto"}` },
-  ]
+  const pages = (["home", "about", "services", "prices", "schedule", "gallery", "contact"] as const)
+    .map((page) => ({ name: t.nav[page], href: pathFor(page, locale) }))
 
-  const legal = [
-    { name: t.footer.legal_notice, href: `/${locale}/${locale === "ca" ? "avis-legal" : "aviso-legal"}` },
-    {
-      name: t.footer.privacy,
-      href: `/${locale}/${locale === "ca" ? "politica-de-privacitat" : "politica-de-privacidad"}`,
-    },
-    { name: locale === "ca" ? "Política de cookies" : "Política de cookies", href: `/${locale}/${locale === "ca" ? "politica-de-cookies" : "politica-de-cookies"}` },
-    { name: t.footer.accessibility, href: `/${locale}/${locale === "ca" ? "accessibilitat" : "accesibilidad"}` },
-  ]
+  const legal = (["legal_notice", "privacy", "accessibility"] as const)
+    .map((page) => ({ name: t.footer[page], href: pathFor(page, locale) }))
 
   return (
     <>

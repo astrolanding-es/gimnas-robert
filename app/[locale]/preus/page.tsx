@@ -1,3 +1,4 @@
+import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -7,6 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import Link from "next/link"
 import { use } from "react"
+
+export const generateMetadata = metadataFor("prices")
 
 export default function PricesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)

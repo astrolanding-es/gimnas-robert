@@ -1,3 +1,4 @@
+import { metadataFor } from "@/lib/page-metadata"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -6,6 +7,8 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react"
 import { CONTACT } from "@/lib/constants"
 import { Button } from "@/components/ui/button"
 import { use } from "react"
+
+export const generateMetadata = metadataFor("contact")
 
 export default function ContactPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)

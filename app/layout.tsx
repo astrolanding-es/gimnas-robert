@@ -1,5 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { headers } from "next/headers"
+import { origin } from "@/lib/public-paths"
 import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ContactTracking } from "@/components/contact-tracking"
@@ -12,6 +14,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(origin),
   title: "Gimnàs Robert - Centre Esportiu a Parets del Vallès",
   description:
     "Més de 30 anys d'experiència en fitness, musculació i arts marcials. Sala de musculació, cardio, kickboxing i entrenament personalitzat.",
@@ -40,13 +43,15 @@ export const metadata: Metadata = {
   generator: 'v0.app'
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  // El middleware toma el idioma de la ruta, incluso cuando hay una cookie distinta.
+  const locale = (await headers()).get("x-gimnas-locale") === "es" ? "es" : "ca"
   return (
-    <html lang="ca" className={`${inter.variable} antialiased`}>
+    <html lang={locale} className={`${inter.variable} antialiased`}>
       <body className="overflow-x-hidden">
         {children}
         <Analytics />
