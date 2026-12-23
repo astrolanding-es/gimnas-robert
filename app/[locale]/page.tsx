@@ -12,6 +12,7 @@ import { Dumbbell, Users, Target, Building2, MapPin, Phone, Clock } from "lucide
 import Link from "next/link"
 import Image from "next/image"
 import { CONTACT, SCHEDULE } from "@/lib/constants"
+import { HolidayHours } from "@/components/holiday-hours"
 import { use } from "react"
 
 export const generateMetadata = metadataFor("home")
@@ -107,6 +108,8 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
                 {locale === "ca" ? "Consulta els nostres horaris" : "Consulta nuestros horarios"}
               </p>
             </div>
+
+            <HolidayHours locale={locale} className="max-w-4xl mx-auto mb-8" />
 
             <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
               <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">

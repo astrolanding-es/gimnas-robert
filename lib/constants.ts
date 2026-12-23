@@ -28,3 +28,18 @@ export const SCHEDULE = {
     time: { start: "18:45", end: "20:00" },
   },
 } as const
+
+// Horaris de Nadal 2026-2027 (cartell del gimnàs). La web deixa de mostrar-los a partir de `until`.
+export const HOLIDAY_HOURS = {
+  until: "2027-01-03T00:00:00+01:00",
+  days: [
+    { ca: ["Dijous 24 de desembre", "Obert fins a les 16:00"], es: ["Jueves 24 de diciembre", "Abierto hasta las 16:00"] },
+    { ca: ["Divendres 25 i dissabte 26", "Tancat"], es: ["Viernes 25 y sábado 26", "Cerrado"] },
+    { ca: ["Dijous 31 de desembre", "Obert fins a les 16:00"], es: ["Jueves 31 de diciembre", "Abierto hasta las 16:00"] },
+    { ca: ["Divendres 1 de gener", "Tancat"], es: ["Viernes 1 de enero", "Cerrado"] },
+    {
+      ca: ["Dissabte 2 de gener", `Horari habitual: ${SCHEDULE.sala.saturday.open} - ${SCHEDULE.sala.saturday.close}`],
+      es: ["Sábado 2 de enero", `Horario habitual: ${SCHEDULE.sala.saturday.open} - ${SCHEDULE.sala.saturday.close}`],
+    },
+  ],
+} as const

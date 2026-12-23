@@ -5,6 +5,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { ScheduleTable } from "@/components/schedule-table"
+import { HolidayHours } from "@/components/holiday-hours"
 import { getTranslations, type Locale } from "@/lib/i18n"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -42,6 +43,7 @@ export default function SchedulePage({ params }: { params: Promise<{ locale: Loc
         <section className="py-20 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto">
+              <HolidayHours locale={locale} className="mb-8" />
               <ScheduleTable locale={locale} schedule={t.schedule} />
 
               {/* Additional Info */}
