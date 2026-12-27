@@ -2,6 +2,7 @@ import type { Locale } from "./i18n"
 
 export const origin = "https://www.gimnasrobert.es"
 export const languages = ["ca", "es"] as const
+export const defaultLocale = "ca"
 
 // Una única pareja de rutas por página. Las rutas alternativas no se publican en el sitemap.
 export const slugs = {

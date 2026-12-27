@@ -59,7 +59,10 @@ test("robots y sitemap son documentos de rastreo, no portadas HTML", async () =>
 
 test("idioma de entrada, enlaces antiguos y archivos inexistentes", async () => {
   for (const [path, code, target, headers] of [
-    ["/", 307, "/ca", {}],
+    // Sin idioma preferido (Googlebot) la redirección es permanente, para que indexe /ca y no "/".
+    ["/", 308, "/ca", {}],
+    ["/preus", 308, "/ca/preus", {}],
+    ["/", 307, "/ca", { "accept-language": "ca-ES" }],
     ["/?ref=web", 307, "/es?ref=web", { "accept-language": "es-ES" }],
     ["/preus", 307, "/es/precios", { cookie: "NEXT_LOCALE=es" }],
     ["/ca/servicios?ref=web", 308, "/ca/serveis?ref=web", {}],
@@ -69,6 +72,7 @@ test("idioma de entrada, enlaces antiguos y archivos inexistentes", async () => 
     assert.equal(response.status, code, path)
     const dest = new URL(response.headers.get("location"), local)
     assert.equal(dest.pathname + dest.search, target)
+    if (!/^\/(ca|es)\//.test(path)) assert.equal(response.headers.get("cache-control"), "private, no-store")
   }
   for (const file of ["/inexistente.html", "/inexistent.xml", "/ca/inexistent"]) {
     assert.equal((await get(file)).status, 404, file)
@@ -90,8 +94,10 @@ test("la entidad del gimnasio coincide con los datos públicos en ambos idiomas"
     assert.equal(blocks.length, 1, path)
     const graph = JSON.parse(blocks[0][1])["@graph"]
     const gym = graph.find((e) => e["@type"] === "ExerciseGym")
-    const page = graph.find((e) => e.url === origin + path)
+    const page = graph.find((e) => e["@id"] === origin + path + "#webpage")
+    assert.equal(page.url, origin + path)
     assert.equal(gym["@id"], origin + "/#gimnas")
+    assert.equal(gym.url, origin + "/ca")
     assert.equal(page.about["@id"], gym["@id"])
     assert.equal(page.inLanguage, path.split("/")[1])
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0]

@@ -1,7 +1,7 @@
 import { monthlyRange } from "@/lib/fees"
 import { ADDRESS, CONTACT } from "@/lib/constants"
 import { getTranslations, type Locale } from "@/lib/i18n"
-import { origin, pathFor } from "@/lib/public-paths"
+import { defaultLocale, origin, pathFor } from "@/lib/public-paths"
 
 type GymPage = "home" | "schedule" | "contact" | "prices"
 
@@ -18,7 +18,8 @@ export function GymData({ locale, page }: { locale: Locale; page: GymPage }) {
         "@type": "ExerciseGym",
         "@id": gymId,
         name: t.hero.title,
-        url: origin + "/",
+        // "/" redirige: se declara la portada canónica, igual en los dos idiomas.
+        url: origin + pathFor("home", defaultLocale),
         logo: origin + "/images/opt/logo-quadrat.png",
         image: origin + "/images/opt/sala-musculacion-pesas-discos-barras-gym-robert-parets.avif",
         address: { "@type": "PostalAddress", ...ADDRESS },

@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
-import { languages as locales, pageForSlug, pathFor } from "./lib/public-paths"
+import { defaultLocale, languages as locales, pageForSlug, pathFor } from "./lib/public-paths"
 import type { Locale } from "./lib/i18n"
 
-const defaultLocale = "ca"
-
-function getLocale(request: NextRequest): Locale {
+// Idioma que pide el visitante, o undefined si no indica ninguno (p. ej. Googlebot).
+function preferredLocale(request: NextRequest): Locale | undefined {
   // Check if locale is stored in cookie
   const localeCookie = request.cookies.get("NEXT_LOCALE")?.value
   if (localeCookie === "ca" || localeCookie === "es") {
@@ -15,18 +14,13 @@ function getLocale(request: NextRequest): Locale {
   // Check Accept-Language header
   const acceptLanguage = request.headers.get("accept-language")
   if (acceptLanguage) {
-    const preferredLocale = acceptLanguage
+    const preferred = acceptLanguage
       .split(",")
       .map((lang) => lang.split(";")[0].trim().toLowerCase())
       .find((lang) => locales.some((locale) => lang.startsWith(locale)))
 
-    if (preferredLocale) {
-      const locale = locales.find((l) => preferredLocale.startsWith(l))
-      if (locale) return locale
-    }
+    if (preferred) return locales.find((l) => preferred.startsWith(l))
   }
-
-  return defaultLocale
 }
 
 export function middleware(request: NextRequest) {
@@ -47,11 +41,14 @@ export function middleware(request: NextRequest) {
   }
 
   // Solo negociar el idioma en entradas sin prefijo. Conservar la consulta.
-  const locale = getLocale(request)
+  const preferred = preferredLocale(request)
+  const locale = preferred ?? defaultLocale
   const page = pageForSlug(pathname.slice(1))
   const target = request.nextUrl.clone()
   target.pathname = page ? pathFor(page, locale) : `/${locale}${pathname}`
-  const response = NextResponse.redirect(target)
+  // Sin preferencia el destino es siempre el mismo: con un 307, Google indexaba "/" en lugar de "/ca".
+  // no-store evita que el navegador recuerde el 308 si después se cambia de idioma.
+  const response = NextResponse.redirect(target, preferred ? 307 : 308)
   response.headers.set("Cache-Control", "private, no-store")
   response.headers.set("Vary", "Accept-Language, Cookie")
   response.cookies.set("NEXT_LOCALE", locale, { maxAge: 31536000 })
